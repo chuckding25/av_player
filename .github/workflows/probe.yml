@@ -1,0 +1,17 @@
+name: Runner probe
+
+# 诊断用：确认 Actions 本身是否可用，以及 ubuntu runner 能否启动。
+# 如果这个能跑而 iOS 的 macos 任务不能，就说明是 macOS runner 的账户限制。
+on:
+  workflow_dispatch:
+
+jobs:
+  ubuntu-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Echo
+        run: |
+          echo "ubuntu runner OK"
+          uname -a
+          date
