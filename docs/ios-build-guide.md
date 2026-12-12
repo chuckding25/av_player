@@ -168,13 +168,36 @@ node server.mjs
 
 | 现象 | 原因 | 解决 |
 |---|---|---|
+| 构建 0 秒被取消，日志为空，`runner: (none)` | **runner 标签已退役** | 见下方「macos-14 已退役」 |
 | App 里一片空白 / 显示占位提示 | 地址没配或配错 | 检查设置页地址，点「测试连接」 |
 | 测试连接失败：连不上 | 防火墙拦了 / 不同 Wi-Fi | 允许专用网络；确认手机与电脑同一网段 |
 | 能打开但没图片 | 图片代理失败 | 看 PC 终端有无 502；多为上游站点不可达 |
 | 视频黑屏 | 片源失效 | 换线路；PC 上直接用浏览器打开同一地址对照 |
 | 点「清空收藏」没反应 | confirm 未接管 | 已在 `WebAppView` 用 `WKUIDelegate` 处理，若仍异常请提 issue |
-| 构建失败：scheme not found | XcodeGen 没生成 scheme | 已修（`project.yml` 显式声明 scheme） |
+| 构建失败：scheme not found | XcodeGen 没生成 scheme | 已修（`project.yml` 顶层显式声明 `schemes`） |
 | 构建失败：Multiple commands produce Info.plist | Info.plist 被当资源复制 | 已修（`sources.excludes` 排除） |
+
+### macos-14 已退役（2026-11-02）
+
+这是本项目实际踩到并修复的坑，症状极具误导性：
+
+```
+任务状态: completed / cancelled
+runner:   (none)
+steps:    0
+计费:     0ms
+日志:     空
+```
+
+看起来像配额不足或权限问题，实际是 **GitHub 在 2026-11-02 退役了
+`macos-14` / `macos-14-large` / `macos-14-xlarge` 三个标签**，请求它们的任务
+被立即终止，根本不会分配机器。
+
+官方推荐替代：`macos-15`（pinned）或 `macos-latest`（浮动，当前指向 macOS 26）。
+本项目用 `macos-15`（Xcode 16.x，对 iOS 16 部署目标完全够用）。
+
+> 排查方法：在同一仓库放一个 `runs-on: ubuntu-latest` 的最小工作流。
+> 如果 ubuntu 能跑而 macOS 秒取消，就是标签或账户层面的问题，不是你的代码。
 
 ---
 
