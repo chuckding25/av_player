@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>方案 B · Editorial Archive</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", "Microsoft YaHei", "PingFang SC", sans-serif; background: #E9E7E3;
+    display: flex; align-items: center; justify-content: center; -webkit-font-smoothing: antialiased; }
+  .app { width: 1440px; height: 900px; display: flex; overflow: hidden; border-radius: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+
+  .host { width: 240px; flex: 0 0 240px; background: #FAFAF9; border-right: 1px solid #E7E5E1; padding: 18px 12px; color: #1C1B19; }
+  .host .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; padding: 2px 8px 20px; }
+  .host .badge { font-size: 9px; letter-spacing: .08em; background: #111; color: #fff; padding: 2px 5px; border-radius: 3px; }
+  .host .new { display: flex; align-items: center; justify-content: center; height: 36px; border: 1px solid #DCD9D4; border-radius: 9px; font-size: 13px; margin-bottom: 18px; }
+  .host nav { display: flex; flex-direction: column; gap: 1px; }
+  .host nav a { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 8px; font-size: 13px; color: #3A3833; text-decoration: none; }
+  .host nav a.on { background: #EFEDE9; font-weight: 600; }
+  .host .dot { width: 14px; text-align: center; opacity: .75; font-size: 12px; }
+  .host .sec { margin: 18px 0 6px; padding: 0 10px; font-size: 11px; color: #8C8880; }
+  .host .ws { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; font-size: 12.5px; color: #3A3833; border-radius: 7px; }
+  .host .ws.on { background: #EFEDE9; }
+  .host .ws i { width: 7px; height: 7px; border-radius: 50%; background: #C9C5BD; }
+
+  /* ---- 方案 B：Editorial Archive ---- */
+  .arch { flex: 1; min-width: 0; display: flex; flex-direction: column; background: #FBFAF8; color: #17150F;
+    --ink: #17150F; --dim: #6E675C; --hair: #E6E1D8; --accent: #A6432F; --surface: #fff;
+    font-family: "Inter", "Microsoft YaHei", "PingFang SC", sans-serif; }
+  .serif { font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; }
+  .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+
+  .top { padding: 26px 34px 0; display: flex; align-items: flex-end; gap: 20px; }
+  .top h1 { font-size: 27px; font-weight: 600; letter-spacing: -.02em; }
+  .top .sub { font-size: 12px; color: var(--dim); margin-top: 7px; }
+  .top .right { margin-left: auto; display: flex; align-items: center; gap: 10px; padding-bottom: 4px; }
+  .srch { width: 240px; height: 36px; border: 1px solid var(--hair); background: #fff; border-radius: 7px; display: flex; align-items: center; gap: 8px; padding: 0 11px; font-size: 12.5px; color: #9A948A; }
+  .seg { display: flex; border: 1px solid var(--hair); border-radius: 7px; overflow: hidden; background: #fff; }
+  .seg span { width: 58px; height: 34px; display: grid; place-items: center; font-size: 12px; color: var(--dim); }
+  .seg span.on { background: var(--ink); color: #fff; }
+
+  .filters { display: flex; align-items: center; gap: 8px; padding: 18px 34px 14px; border-bottom: 1px solid var(--hair); }
+  .chip { height: 29px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--hair); font-size: 12px; color: #4A453C; display: flex; align-items: center; background: #fff; }
+  .chip.on { background: #F2E7E2; border-color: #DCC4B8; color: #7A2E1E; font-weight: 600; }
+  .filters .sort { margin-left: auto; font-size: 12px; color: var(--dim); display: flex; align-items: center; gap: 6px; }
+
+  .body { flex: 1; display: flex; min-height: 0; }
+  .list { flex: 1; min-width: 0; overflow: hidden; padding: 6px 0 0; }
+  .row { display: grid; grid-template-columns: 62px 1fr 128px 88px 104px; align-items: center; gap: 16px;
+    padding: 12px 34px; border-bottom: 1px solid #F0ECE5; }
+  .row.on { background: #F6F2EC; }
+  .thumb { width: 52px; height: 70px; border-radius: 4px; }
+  .t1 { background: radial-gradient(120% 90% at 30% 12%, #8C6A52, #3A2A22 72%); }
+  .t2 { background: radial-gradient(120% 90% at 70% 20%, #6C7A66, #2C332A 72%); }
+  .t3 { background: radial-gradient(120% 90% at 40% 70%, #6E5A78, #2A2230 72%); }
+  .t4 { background: radial-gradient(120% 90% at 60% 30%, #7A5A5A, #33201F 72%); }
+  .t5 { background: radial-gradient(120% 90% at 30% 40%, #566B7A, #1F2A31 72%); }
+  .t6 { background: radial-gradient(120% 90% at 60% 60%, #7A6A4E, #302818 72%); }
+  .r-main .code { font-size: 11px; letter-spacing: .04em; color: var(--accent); font-weight: 600; }
+  .r-main .ttl { font-size: 14.5px; line-height: 1.45; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .r-main .act { font-size: 11.5px; color: var(--dim); margin-top: 5px; }
+  .r-main .act b { font-weight: 500; color: #4A453C; }
+  .col { font-size: 12px; color: var(--dim); }
+  .col b { display: block; font-size: 13px; color: var(--ink); font-weight: 600; margin-bottom: 3px; }
+  .rate { font-size: 12.5px; color: #8A5A2B; font-weight: 600; }
+  .acts { display: flex; gap: 6px; justify-content: flex-end; }
+  .ib { width: 30px; height: 30px; border: 1px solid var(--hair); border-radius: 7px; display: grid; place-items: center; font-size: 12px; color: #4A453C; background: #fff; }
+  .ib.play { background: var(--ink); color: #fff; border-color: var(--ink); width: 58px; font-size: 12px; }
+
+  .peek { width: 348px; flex: 0 0 348px; border-left: 1px solid var(--hair); background: #fff; padding: 22px 24px; display: flex; flex-direction: column; }
+  .peek .hero { height: 186px; border-radius: 6px; background:
+      radial-gradient(90% 70% at 72% 18%, rgba(255,220,180,.5), transparent 62%),
+      radial-gradient(120% 100% at 20% 40%, #7C5340 0%, transparent 64%),
+      linear-gradient(150deg, #3C2A2A, #1E1815 70%); position: relative; }
+  .peek .hero span { position: absolute; left: 12px; bottom: 10px; font-size: 10.5px; letter-spacing: .06em; color: rgba(255,255,255,.8); }
+  .peek .kicker { font-size: 10.5px; letter-spacing: .16em; color: var(--accent); font-weight: 700; margin: 16px 0 7px; }
+  .peek h2 { font-size: 19px; line-height: 1.35; font-weight: 600; }
+  .peek .meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11.5px; color: var(--dim); margin-top: 9px; }
+  .peek .meta i { font-style: normal; padding: 2px 7px; border: 1px solid var(--hair); border-radius: 4px; }
+  .peek .rule { height: 1px; background: var(--hair); margin: 16px 0 14px; }
+  .peek p { font-size: 12.5px; line-height: 1.85; color: #4A453C; }
+  .peek .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .peek .tags span { font-size: 11px; padding: 3px 8px; background: #F4F1EA; border-radius: 4px; color: #5A5449; }
+  .peek .stills { display: flex; gap: 7px; margin-top: 16px; }
+  .peek .stills span { flex: 1; aspect-ratio: 3/2; border-radius: 4px; background: linear-gradient(150deg, #6A4A3C, #2A1F1B); }
+  .peek .rel { margin-top: 18px; }
+  .peek .rel-h { font-size: 11px; letter-spacing: .1em; color: var(--dim); margin-bottom: 10px; }
+  .peek .rel-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+  .peek .rel-row i { width: 32px; height: 44px; border-radius: 3px; flex: 0 0 32px; background: linear-gradient(150deg, #5A4638, #241C19); }
+  .peek .rel-row b { font-size: 12px; font-weight: 500; display: block; line-height: 1.4; }
+  .peek .rel-row em { font-style: normal; font-size: 10.5px; color: var(--dim); }
+  .peek .cta { margin-top: auto; display: flex; gap: 8px; padding-top: 18px; }
+  .peek .cta .p { flex: 1; height: 40px; border-radius: 7px; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 600; }
+  .peek .cta .s { width: 40px; height: 40px; border: 1px solid var(--hair); border-radius: 7px; display: grid; place-items: center; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="host">
+    <div class="logo"><b>deepseek</b><span class="badge">HARNESS</span></div>
+    <div class="new">＋ 新会话</div>
+    <nav>
+      <a href="#"><span class="dot">◇</span>插件</a>
+      <a href="#"><span class="dot">▦</span>插件市场</a>
+      <a href="#"><span class="dot">◔</span>自动化任务</a>
+      <a class="on" href="#"><span class="dot">J</span>JAV</a>
+      <a href="#"><span class="dot">▤</span>交易看板</a>
+      <a href="#"><span class="dot">⠿</span>更多</a>
+    </nav>
+    <div class="sec">工作区</div>
+    <div class="ws"><i></i>AvPlay-2.2.0</div>
+    <div class="ws on"><i style="background:#C2410C"></i>115 网盘播放失败排查</div>
+    <div class="ws"><i></i>复刻项目为 DSH 侧边栏插件</div>
+  </aside>
+
+  <main class="arch">
+    <div class="top">
+      <div>
+        <h1 class="serif">我的影片库</h1>
+        <div class="sub">共 128 部 · 本周新增 6 部 · 上次同步 12 分钟前</div>
+      </div>
+      <div class="right">
+        <div class="srch">⌕ 番号、标题、演员</div>
+        <div class="seg"><span class="on">列表</span><span>网格</span></div>
+      </div>
+    </div>
+
+    <div class="filters">
+      <span class="chip on">全部</span>
+      <span class="chip">有码</span>
+      <span class="chip">无码</span>
+      <span class="chip">欧美</span>
+      <span class="chip">FC2</span>
+      <span class="chip">动漫</span>
+      <span class="sort">按发行日期 ↓</span>
+    </div>
+
+    <div class="body">
+      <div class="list">
+        <div class="row on">
+          <div class="thumb t1"></div>
+          <div class="r-main">
+            <div class="code mono">SSIS-299</div>
+            <div class="ttl serif">禁欲後の媚薬漬け、理性が溶ける夜</div>
+            <div class="act"><b>三上悠亜</b> · 2026-10-28 · 中文字幕</div>
+          </div>
+          <div class="col"><b>120 分钟</b>有码</div>
+          <div class="rate">★ 4.6</div>
+          <div class="acts"><span class="ib">♡</span><span class="ib">⋯</span><span class="ib play">▶ 播放</span></div>
+        </div>
+
+        <div class="row">
+          <div class="thumb t2"></div>
+          <div class="r-main">
+            <div class="code mono">ROE-559</div>
+            <div class="ttl serif">家族が皆、留守になった日の出来事</div>
+            <div class="act"><b>河北彩花</b> · 2026-09-22 · 无字幕</div>
+          </div>
+          <div class="col"><b>148 分钟</b>有码</div>
+          <div class="rate">★ 4.3</div>
+          <div class="acts"><span class="ib">♡</span><span class="ib">⋯</span><span class="ib play">▶ 播放</span></div>
+        </div>
+
+        <div class="row">
+          <div class="thumb t3"></div>
+          <div class="r-main">
+            <div class="code mono">ADN-179</div>
+            <div class="ttl serif">夜のりの道義 義父との、あの夏</div>
+            <div class="act"><b>松下紗栄子</b> · 2018-08-07 · 中文字幕</div>
+          </div>
+          <div class="col"><b>110 分钟</b>有码</div>
+          <div class="rate">★ 4.1</div>
+          <div class="acts"><span class="ib">♡</span><span class="ib">⋯</span><span class="ib play">▶ 播放</span></div>
+        </div>
+
+        <div class="row">
+          <div class="thumb t4"></div>
+          <div class="r-main">
+            <div class="code mono">SNOS-329</div>
+            <div class="ttl serif">【AV女優ガチ在宅】密着 24 小时</div>
+            <div class="act"><b>深田えいみ</b> · 2026-09-08 · 中文字幕</div>
+          </div>
+          <div class="col"><b>132 分钟</b>无码</div>
+          <div class="rate">★ 4.5</div>
+          <div class="acts"><span class="ib">♥</span><span class="ib">⋯</span><span class="ib play">▶ 播放</span></div>
+        </div>
+
+        <div class="row">
+          <div class="thumb t5"></div>
+          <div class="r-main">
+            <div class="code mono">ALDN-618</div>
+            <div class="ttl serif">僕が会社を辞めない…理由</div>
+            <div class="act"><b>相沢みなみ</b> · 2026-10-13 · 无字幕</div>
+          </div>
+          <div class="col"><b>98 分钟</b>有码</div>
+          <div class="rate">★ 4.0</div>
+          <div class="acts"><span class="ib">♡</span><span class="ib">⋯</span><span class="ib play">▶ 播放</span></div>
+        </div>
+
+        <div class="row">
+          <div class="thumb t6"></div>
+          <div class="r-main">
+            <div class="code mono">DLDSS-531</div>
+            <div class="ttl serif">DAHLIA 電撃移籍 第 3 弹</div>
+            <div class="act"><b>うんぱい</b> · 2026-10-08 · 中文字幕</div>
+          </div>
+          <div class="col"><b>126 分钟</b>有码</div>
+          <div class="rate">★ 4.4</div>
+          <div class="acts"><span class="ib">♡</span><span class="ib">⋯</span><span class="ib play">▶ 播放</span></div>
+        </div>
+
+        <div class="row">
+          <div class="thumb t2"></div>
+          <div class="r-main">
+            <div class="code mono">SSIS-412</div>
+            <div class="ttl serif">完全引退 特別編 最後の一日</div>
+            <div class="act"><b>三上悠亜</b> · 2026-08-11 · 中文字幕</div>
+          </div>
+          <div class="col"><b>164 分钟</b>有码</div>
+          <div class="rate">★ 4.7</div>
+          <div class="acts"><span class="ib">♡</span><span class="ib">⋯</span><span class="ib play">▶ 播放</span></div>
+        </div>
+      </div>
+
+      <aside class="peek">
+        <div class="hero"><span class="mono">SSIS-299</span></div>
+        <div class="kicker">已收藏 · 观看至 62%</div>
+        <h2 class="serif">禁欲後の媚薬漬け、理性が溶ける夜</h2>
+        <div class="meta"><i>2026-10-28</i><i>120 分钟</i><i>有码</i><i>★ 4.6</i></div>
+        <div class="rule"></div>
+        <p>同居する義父との危険な関係を描く。抑制の効かない欲望と、崩れていく日常の境界線——静かな演出で綴る長編。</p>
+        <div class="tags"><span>中文字幕</span><span>NTR</span><span>単体作品</span><span>S1 NO.1 STYLE</span></div>
+        <div class="stills"><span></span><span></span><span></span></div>
+        <div class="rel">
+          <div class="rel-h">同演员 · 三上悠亜</div>
+          <div class="rel-row"><i></i><div><b>SSIS-412 完全引退 特別編</b><em>2026-08-11 · ★ 4.7</em></div></div>
+          <div class="rel-row"><i></i><div><b>SSIS-176 密着ドキュメント</b><em>2026-05-02 · ★ 4.2</em></div></div>
+        </div>
+        <div class="cta"><span class="p">▶ 从 24:18 继续</span><span class="s">♡</span><span class="s">⇩</span></div>
+      </aside>
+    </div>
+  </main>
+</div>
+</body>
+</html>

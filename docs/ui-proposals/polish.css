@@ -1,0 +1,201 @@
+/* ===== 细节精修层：只覆盖，不改结构 ===== */
+.jv-root{
+  --jv-accent:#C8374B;              /* 单一强调色，去掉荧光粉 */
+  --jv-accent-hover:#AD2C3F;
+  --jv-line:var(--dsw-alias-border-l1);
+  --jv-line-strong:var(--dsw-alias-border-l2);
+  --jv-ink:var(--dsw-alias-label-primary);
+  --jv-dim:var(--dsw-alias-label-secondary);
+  --jv-fill:color-mix(in srgb, var(--dsw-alias-label-primary) 5%, transparent);
+  --jv-fill-hover:color-mix(in srgb, var(--dsw-alias-label-primary) 8%, transparent);
+  --jv-radius:8px;
+  background:var(--dsw-alias-bg-base);
+  font-size:13px;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---- 顶栏 ---- */
+.jv-header{
+  min-height:56px; height:56px; padding:0 20px; gap:20px;
+  background:var(--dsw-alias-bg-base);
+  backdrop-filter:none;
+  border-bottom:.5px solid var(--jv-line-strong);
+}
+.jv-header .jv-logo{
+  width:28px; height:28px; border-radius:6px;
+  background:var(--dsw-alias-label-primary);
+  box-shadow:none;
+}
+.jv-header .jv-logo svg path{fill:#fff}
+.jv-header .jv-logo svg path:nth-child(3){fill:var(--jv-accent)}
+.jv-brand-title{
+  font-size:15px; font-weight:600; letter-spacing:0;
+  background:none; -webkit-text-fill-color:currentColor; color:var(--jv-ink);
+}
+.jv-header .jv-brand-sub{font-size:11px; margin-top:2px; color:var(--jv-dim)}
+.jv-header .jv-nav{gap:2px}
+.jv-header .jv-nav-item{
+  height:32px; padding:0 10px; border-radius:6px;
+  font-size:13px; gap:6px; color:var(--jv-dim);
+  transition:background .12s, color .12s;
+}
+.jv-header .jv-nav-item:hover{background:var(--jv-fill); color:var(--jv-ink)}
+.jv-header .jv-nav-item.active{
+  background:var(--jv-fill); color:var(--jv-ink);
+  font-weight:500; box-shadow:none;
+}
+.jv-header .jv-nav-item.active svg{color:var(--jv-ink); opacity:.9}
+.jv-header .jv-nav-item svg{width:15px; height:15px; opacity:.8}
+.jv-header .jv-topsearch input{
+  height:32px; border-radius:6px; font-size:13px;
+  border:.5px solid var(--jv-line-strong);
+  background:var(--dsw-alias-bg-layer-1);
+  transition:border-color .12s, box-shadow .12s;
+}
+.jv-header .jv-topsearch input:focus{
+  border-color:var(--jv-accent);
+  box-shadow:0 0 0 2px color-mix(in srgb, var(--jv-accent) 16%, transparent);
+}
+.jv-status{padding:0; background:none; font-size:12px; color:var(--jv-dim); gap:6px}
+.jv-status-dot{width:6px; height:6px; box-shadow:none}
+.jv-adult{
+  height:20px; border-radius:4px; font-size:10.5px; font-weight:500; letter-spacing:.02em;
+  border:.5px solid var(--jv-line-strong); color:var(--jv-dim);
+}
+
+/* ---- 页面 ---- */
+/* 浅色主题里 bg-base 与 bg-layer-1 都是纯白，卡片和背景会糊成一片；
+   这里给内容区加 3% 中性底，卡片保持白色，层次靠"底 vs 卡"而不是边框硬撑 */
+body:not([data-ds-dark-theme]) .jv-content{
+  background:color-mix(in srgb, var(--dsw-alias-label-primary) 3%, var(--dsw-alias-bg-base));
+}
+.jv-page{padding:20px 24px 40px; max-width:none}
+.jv-page-head{margin-bottom:16px; align-items:center}
+.jv-page-title{font-size:20px; font-weight:600; letter-spacing:-.01em}
+.jv-page-sub{font-size:12px; margin-top:6px; color:var(--jv-dim)}
+.jv-chips{gap:8px}
+.jv-chip{
+  height:28px; padding:0 12px; border-radius:6px; font-size:12px;
+  border:.5px solid var(--jv-line-strong);
+  background:var(--dsw-alias-bg-layer-1); color:var(--jv-dim);
+  transition:background .12s, color .12s, border-color .12s;
+}
+.jv-chip:hover{color:var(--jv-ink); border-color:var(--dsw-alias-border-l3)}
+.jv-chip.active{
+  background:var(--jv-fill); border-color:transparent; color:var(--jv-ink);
+  font-weight:500; box-shadow:none;
+}
+
+/* ---- Hero：改成浅色内容卡 ---- */
+.jv-hero{
+  height:212px; min-height:0; margin-bottom:24px;
+  display:grid; grid-template-columns:minmax(0,1fr) 360px;
+  border:.5px solid var(--jv-line-strong); border-radius:12px;
+  background:var(--dsw-alias-bg-layer-1);
+  overflow:hidden;
+}
+.jv-hero-bg,.jv-hero-mask,.jv-hero-inner,.jv-hero-cover{display:none}
+.jv-hero-body{
+  padding:26px 28px; min-width:0;
+  display:flex; flex-direction:column; justify-content:center;
+}
+.jv-hero-eyebrow{
+  font-size:11px; font-weight:600; letter-spacing:.04em; text-transform:none;
+  color:var(--jv-accent); margin-bottom:10px;
+}
+.jv-hero-title{
+  font-size:20px; line-height:1.4; font-weight:600; letter-spacing:-.01em;
+  color:var(--jv-ink); margin:0 0 10px; max-width:620px;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.jv-hero-meta{
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  font-size:12.5px; color:var(--jv-dim); margin-bottom:18px;
+}
+.jv-hero-meta s{width:3px; height:3px; border-radius:50%; background:currentColor; opacity:.4; text-decoration:none}
+.jv-hero-actions{gap:8px}
+.jv-hero-media{position:relative; border-left:.5px solid var(--jv-line); background:var(--jv-fill)}
+.jv-hero-media .ph{position:absolute; inset:0}
+
+/* ---- 区块标题 ---- */
+.jv-section{margin:28px 0 12px}
+.jv-section h2{font-size:14px; font-weight:600; gap:0; color:var(--jv-ink)}
+.jv-section h2:before{display:none}
+.jv-section .jv-more{font-size:12px; color:var(--jv-dim)}
+.jv-section .jv-more:hover{color:var(--jv-ink)}
+
+/* ---- 卡片 ---- */
+.jv-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:20px 16px}
+.jv-card{
+  border:.5px solid var(--jv-line); border-radius:var(--jv-radius);
+  background:var(--dsw-alias-bg-layer-1);
+  transition:border-color .15s, box-shadow .15s;
+}
+.jv-card:hover{transform:none; border-color:var(--dsw-alias-border-l3); box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.jv-card:hover .jv-cover img{transform:none}
+.jv-card:hover .jv-fav-btn{opacity:1}
+.jv-card .jv-cover{aspect-ratio:2/3; background:var(--jv-fill)}
+.jv-card .jv-cover img{object-position:center 20%}
+.jv-cover-shade{background:linear-gradient(0deg, rgba(0,0,0,.45), transparent 38%)}
+.jv-card-body{padding:10px 12px 12px; gap:6px}
+.jv-card-title{font-size:13px; font-weight:500; line-height:1.5; min-height:39px; color:var(--jv-ink)}
+.jv-card-meta{font-size:12px; gap:6px; color:var(--jv-dim)}
+.jv-card-meta .jv-push{margin-left:auto; color:var(--jv-dim); font-weight:400}
+.jv-badge{
+  font-size:10.5px; font-weight:500; line-height:1.4; letter-spacing:.02em;
+  padding:2px 6px; border-radius:4px; backdrop-filter:none; border:0;
+}
+.jv-badge.code{left:8px; top:8px; background:rgba(0,0,0,.6); color:#fff}
+.jv-badge.cn{display:none}
+.jv-badge.hot{display:none}
+.jv-fav-btn{
+  opacity:.9; right:8px; bottom:8px; width:28px; height:28px;
+  background:rgba(0,0,0,.42); color:#fff; backdrop-filter:none;
+  transition:background .12s, color .12s, opacity .12s;
+}
+.jv-fav-btn:hover{background:rgba(0,0,0,.66)}
+.jv-fav-btn.active{opacity:1; background:#fff; color:var(--jv-accent)}
+.jv-tag-cn{
+  display:inline-flex; align-items:center; height:16px; padding:0 4px;
+  border-radius:3px; font-size:10.5px; color:var(--jv-dim);
+  background:var(--jv-fill);
+}
+
+/* ---- 排行行 ---- */
+.jv-rank-row{
+  border:.5px solid var(--jv-line); border-radius:var(--jv-radius);
+  padding:8px 12px; transition:background .12s, border-color .12s;
+}
+.jv-rank-row:hover{transform:none; border-color:var(--dsw-alias-border-l3); background:var(--jv-fill)}
+.jv-rank-no{width:20px; font-size:13px; font-weight:600; color:var(--jv-dim); font-variant-numeric:tabular-nums}
+.jv-rank-no.top1,.jv-rank-no.top2,.jv-rank-no.top3{color:var(--jv-ink)}
+.jv-rank-thumb{width:78px; border-radius:6px; aspect-ratio:16/9}
+.jv-rank-title{font-size:13px; font-weight:500; color:var(--jv-ink)}
+.jv-rank-meta{font-size:12px; gap:8px; color:var(--jv-dim)}
+
+/* ---- 按钮 ---- */
+.jv-btn{
+  height:32px; padding:0 14px; border-radius:6px; font-size:13px; font-weight:500;
+  border:.5px solid var(--jv-line-strong);
+  background:var(--dsw-alias-bg-layer-1); color:var(--jv-ink);
+  transition:background .12s, border-color .12s;
+}
+.jv-btn:hover{background:var(--jv-fill); border-color:var(--dsw-alias-border-l3)}
+.jv-btn.primary{
+  background:var(--jv-accent); border-color:var(--jv-accent); color:#fff;
+  box-shadow:none; font-weight:500;
+}
+.jv-btn.primary:hover{background:var(--jv-accent-hover); border-color:var(--jv-accent-hover); filter:none}
+.jv-btn.ghost{background:transparent; color:var(--jv-ink); border-color:var(--jv-line-strong)}
+.jv-btn.ghost:hover{background:var(--jv-fill)}
+
+/* ---- 焦点态 ---- */
+.jv-root :where(button, a, input, [tabindex]):focus-visible{
+  outline:2px solid var(--jv-accent);
+  outline-offset:2px;
+}
+.jv-root :where(button, a, [tabindex]){cursor:pointer}
+
+@media (prefers-reduced-motion: reduce){
+  .jv-root *{transition:none !important; animation:none !important}
+}

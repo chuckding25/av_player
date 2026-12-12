@@ -1,0 +1,38 @@
+{
+  "name": "dsh-jav",
+  "version": "1.12.3",
+  "private": true,
+  "type": "module",
+  "description": "JAV 影视库 — AvPlay 2.2.0 的 DSH Web 复刻版：顶部导航、搜索、排行、详情、多源在线播放、磁力、115 网盘与收藏。",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./115": "./115.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "115.js",
+    "subtitles.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "assets/hls.min.js",
+    "assets/artplayer.min.js",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

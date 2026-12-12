@@ -1,0 +1,29 @@
+{
+  "success": 1,
+  "action": null,
+  "message": null,
+  "data": {
+    "movies": [
+      {
+        "id": "EpMYJ",
+        "number": "SSIS-299",
+        "title": "新人NO.1STYLE 愛寶鈴 AV出道",
+        "origin_title": "新人NO.1STYLE 愛宝すずAVデビュー （ブルーレイディスク）",
+        "thumb_url": "https://tp.spfcas.com/rhe951l4q/small_covers/ep/EpMYJ.jpg",
+        "cover_url": "https://tp.spfcas.com/rhe951l4q/covers/ep/EpMYJ.jpg",
+        "duration": 150,
+        "magnets_count": 19,
+        "can_play": true,
+        "play_subtitle": 1,
+        "has_preview_video": true,
+        "has_cnsub": true,
+        "has_preview_images": true,
+        "release_date": "2022-01-11",
+        "new_magnets": false,
+        "first_magnets": null,
+        "preview_images": []
+      }
+    ],
+    "current_page": 1
+  }
+}

@@ -1,0 +1,165 @@
+name: Build iOS IPA
+
+# 在 GitHub 的 macOS runner 上构建**未签名** IPA。
+#
+# 为什么未签名
+# ------------
+# 签名需要你的开发者证书和 provisioning profile，而这些属于私密凭据，
+# 不应该为了一个自用 App 上传到 CI。未签名 IPA 交给 TrollStore
+# （iOS 15.5–16.6.1，你正好在范围内）安装即可 —— 它用 CoreTrust 漏洞
+# 永久签名，不需要 7 天续签，也不需要 $99 账号。
+#
+# 如果你的设备不在 TrollStore 范围，也可以把这个 IPA 交给 AltStore / Sideloadly，
+# 它们会用你的免费 Apple ID 重新签名（7 天有效期，可自动续）。
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios.yml'
+  workflow_dispatch:
+    inputs:
+      configuration:
+        description: '构建配置'
+        required: false
+        default: 'Release'
+        type: choice
+        options: [Release, Debug]
+
+jobs:
+  build:
+    name: Build unsigned IPA
+    runs-on: macos-14
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          echo "---"
+          sw_vers
+
+      - name: Install XcodeGen
+        run: |
+          # macos-14 runner 预装了 Xcode 但通常没有 XcodeGen。
+          # 用 brew 装（约 30 秒）；失败时回退到直接下载 release 二进制，
+          # 避免因为 brew 源问题让整条构建卡死。
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen || {
+              echo "brew 失败，回退到直接下载"
+              curl -sL https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip -o /tmp/xcodegen.zip
+              unzip -q /tmp/xcodegen.zip -d /tmp/xcodegen
+              sudo cp /tmp/xcodegen/xcodegen/usr/local/bin/xcodegen /usr/local/bin/ 2>/dev/null || \
+                sudo cp -R /tmp/xcodegen/xcodegen/* /usr/local/ 2>/dev/null || true
+            }
+          fi
+          xcodegen --version
+
+      - name: Generate Xcode project
+        working-directory: ios
+        run: |
+          xcodegen generate --spec project.yml
+          echo "--- generated ---"
+          ls -la
+          xcodebuild -list -project JAVLibrary.xcodeproj
+
+      - name: Build app (unsigned)
+        working-directory: ios
+        run: |
+          set -o pipefail
+          CONFIG="${{ github.event.inputs.configuration || 'Release' }}"
+          # 注意：不要传 ENABLE_BITCODE —— Xcode 14 起该设置已被移除，
+          # 传了会报 "unknown build setting"，直接把构建打挂。
+          xcodebuild \
+            -project JAVLibrary.xcodeproj \
+            -scheme JAVLibrary \
+            -configuration "$CONFIG" \
+            -sdk iphoneos \
+            -derivedDataPath build/DerivedData \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_ENTITLEMENTS="" \
+            ONLY_ACTIVE_ARCH=NO \
+            ARCHS="arm64" \
+            build 2>&1 | tee build.log
+
+      - name: Locate .app
+        id: locate
+        working-directory: ios
+        run: |
+          APP_PATH=$(find build/DerivedData/Build/Products -name "*.app" -maxdepth 3 -type d | head -1)
+          if [ -z "$APP_PATH" ]; then
+            echo "::error::找不到构建产物 .app"
+            find build/DerivedData/Build/Products -maxdepth 3 -type d
+            exit 1
+          fi
+          echo "app_path=$APP_PATH" >> "$GITHUB_OUTPUT"
+          echo "找到: $APP_PATH"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP_PATH/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP_PATH/Info.plist"
+
+      - name: Package unsigned IPA
+        working-directory: ios
+        run: |
+          APP_PATH="${{ steps.locate.outputs.app_path }}"
+          rm -rf Payload JAVLibrary.ipa
+          mkdir -p Payload
+          # IPA 就是一个 zip，里面必须有 Payload/<名字>.app
+          cp -R "$APP_PATH" Payload/
+          # 未签名构建会缺 _CodeSignature，TrollStore 不需要它；
+          # 但有些工具会检查，先删掉残留避免歧义。
+          rm -rf "Payload/$(basename "$APP_PATH")/_CodeSignature"
+          zip -qry JAVLibrary-unsigned.ipa Payload
+          ls -lh JAVLibrary-unsigned.ipa
+          echo "--- IPA 内容 ---"
+          unzip -l JAVLibrary-unsigned.ipa | head -20
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: JAVLibrary-ipa
+          path: ios/JAVLibrary-unsigned.ipa
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: ios/build.log
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Summary
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          ## 构建完成
+
+          在 Actions 页面下载 `JAVLibrary-ipa` 这个 artifact，解压得到 `.ipa`。
+
+          ### 安装方式
+
+          **TrollStore（推荐，iOS 15.5–16.6.1）**
+          1. 手机已装 TrollStore
+          2. 把 IPA 传到手机（AirDrop / 文件 App / 局域网）
+          3. 在 TrollStore 里点开 IPA → Install
+          4. 永久有效，不用续签
+
+          **AltStore / Sideloadly（其他 iOS 版本）**
+          1. 电脑装 AltServer 或 Sideloadly
+          2. 用免费 Apple ID 重签这个 IPA
+          3. 7 天有效，AltStore 可在同一 Wi-Fi 下自动续签
+
+          ### 首次启动
+          1. 电脑上运行 `node server.mjs`
+          2. App 里点右上角齿轮，填入 `server.mjs` 打印的局域网地址
+          3. 点「测试连接」→ 显示连接正常 → 保存
+          EOF

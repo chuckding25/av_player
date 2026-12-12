@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>详情页 · 新布局</title>
+<link rel="stylesheet" href="_dsh-theme.css">
+<link rel="stylesheet" href="_current-plugin.css">
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { background: #E9E7E3; display: flex; align-items: center; justify-content: center;
+         font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; }
+  .app { width: 1440px; height: 900px; display: flex; overflow: hidden; border-radius: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.35); background: var(--dsw-alias-bg-base); }
+  .host { width: 240px; flex: 0 0 240px; background: var(--dsw-specific-sidebar-fill); border-right: 1px solid var(--dsw-alias-border-l1); padding: 16px 10px; }
+  .host .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; padding: 4px 10px 18px; color: var(--dsw-alias-label-primary); }
+  .host .badge { font-size: 9px; letter-spacing: .08em; background: var(--dsw-alias-label-primary); color: var(--dsw-alias-bg-base); padding: 2px 5px; border-radius: 3px; }
+  .host .new { display: flex; align-items: center; justify-content: center; height: 36px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 9px; font-size: 13px; color: var(--dsw-alias-label-primary); margin-bottom: 16px; }
+  .host nav { display: flex; flex-direction: column; gap: 1px; }
+  .host nav a { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 8px; font-size: 13px; color: var(--dsw-alias-label-secondary); text-decoration: none; }
+  .host nav a.on { background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-primary); font-weight: 600; }
+  .host .dot { width: 14px; text-align: center; opacity: .8; font-size: 12px; }
+  .host .sec { margin: 18px 0 6px; padding: 0 10px; font-size: 11px; color: var(--dsw-alias-label-secondary); }
+  .host .ws { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; font-size: 12.5px; color: var(--dsw-alias-label-secondary); border-radius: 7px; }
+  .host .ws.on { background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-primary); }
+  .host .ws i { width: 7px; height: 7px; border-radius: 50%; background: var(--dsw-alias-border-l4); }
+  .panel { flex: 1; min-width: 0; height: 100%; position: relative; }
+  .jv-detail-scroll{height:100%; overflow:auto}
+  .jv-detail-hero{position:relative}
+  .jv-detail-bg{position:absolute;inset:-40px;background:radial-gradient(70% 70% at 40% 30%, #9A7357, #3A2C24);filter:blur(42px);opacity:.05;transform:scale(1.14)}
+  .jv-detail-mask{position:absolute;inset:0;background:linear-gradient(0deg,var(--dsw-alias-bg-base),transparent 60%)}
+  .jv-detail-hero-inner{position:relative}
+  .jv-detail-poster img{width:100%;height:100%;object-fit:cover}
+  .jv-detail-poster{position:relative}
+  .jv-magnet-icon{position:relative}
+  .jv-side-movie img{width:68px;height:92px;object-fit:cover}
+  .ph{position:absolute;inset:0;background:radial-gradient(90% 80% at 40% 28%, #9A7357, #3A2C24 74%)}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="host">
+    <div class="logo"><b>deepseek</b><span class="badge">HARNESS</span></div>
+    <div class="new">＋ 新会话</div>
+    <nav>
+      <a href="#"><span class="dot">◇</span>插件</a>
+      <a href="#"><span class="dot">▦</span>插件市场</a>
+      <a href="#"><span class="dot">◔</span>自动化任务</a>
+      <a class="on" href="#"><span class="dot">J</span>JAV</a>
+      <a href="#"><span class="dot">▤</span>交易看板</a>
+      <a href="#"><span class="dot">⠿</span>更多</a>
+    </nav>
+    <div class="sec">工作区</div>
+    <div class="ws"><i></i>AvPlay-2.2.0</div>
+    <div class="ws on"><i style="background:#C2410C"></i>115 网盘播放失败排查</div>
+    <div class="ws"><i></i>复刻项目为 DSH 侧边栏插件</div>
+  </aside>
+
+  <main class="panel">
+   <div class="jv-root" style="height:100%">
+    <div class="jv-overlay" role="dialog" aria-modal="true" aria-label="SSIS-299">
+      <div class="jv-detail-scroll">
+        <div class="jv-detail-topbar">
+          <button class="jv-back"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>返回</button>
+          <span class="jv-crumb">SSIS-299 · 禁欲後の媚薬漬け、理性が溶ける夜</span>
+        </div>
+
+        <div class="jv-detail-hero">
+          <div class="jv-detail-bg"></div>
+          <div class="jv-detail-mask"></div>
+          <div class="jv-detail-hero-inner">
+            <div class="jv-detail-poster"><div class="ph"></div></div>
+            <div class="jv-detail-info">
+              <span class="jv-detail-code">SSIS-299</span>
+              <h1 class="jv-detail-title">禁欲後の媚薬漬け、理性が溶ける夜</h1>
+              <p class="jv-detail-origin">禁欲後の媚薬漬け、理性が溶ける夜 完全版</p>
+              <div class="jv-detail-stats">
+                <div class="jv-stat"><b>4.6</b><span>评分</span></div>
+                <div class="jv-stat"><b>120′</b><span>时长</span></div>
+                <div class="jv-stat"><b>8</b><span>磁力</span></div>
+                <div class="jv-stat"><b>24</b><span>评论</span></div>
+                <div class="jv-stat"><b>2026-10-28</b><span>发行日期</span></div>
+              </div>
+              <div class="jv-detail-actions">
+                <button class="jv-btn primary"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5.2v13.6L19 12z"></path></svg>播放预告</button>
+                <button class="jv-btn ghost is-on"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"></path></svg>取消收藏</button>
+                <button class="jv-btn plain"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>复制番号</button>
+                <button class="jv-btn plain">JavDB</button>
+                <button class="jv-btn plain">在线搜索</button>
+                <span class="jv-resume-chip"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.6"></circle><path d="M12 7.4V12l3.2 2"></path></svg>上次看到 24:18</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="jv-detail-body">
+          <div class="jv-detail-main">
+            <section class="jv-panel jv-drive-panel">
+              <div class="jv-drive-head">
+                <h3>115 网盘视频源</h3>
+                <div class="jv-drive-account"><span class="jv-drive-chip">夜风</span><span class="jv-drive-chip muted">1.1 TB 剩余</span></div>
+              </div>
+              <div class="jv-drive-file-list">
+                <div class="jv-drive-file">
+                  <div class="jv-drive-file-ico">▶</div>
+                  <div class="jv-drive-file-body">
+                    <div class="jv-drive-file-name">SSIS-299 禁欲後の媚薬漬け 4K.mp4</div>
+                    <div class="jv-drive-file-meta"><span class="jv-mini-badge hd">4K</span><span>4.2 GB</span></div>
+                  </div>
+                  <div class="jv-drive-file-actions"><button class="jv-btn primary">播放</button><button class="jv-icon-btn danger">⌫</button></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="jv-panel">
+              <h3><span>在线播放 · 3 条线路</span><button class="jv-icon-btn" style="margin-left:auto" title="重新检测">⟳</button></h3>
+              <div class="jv-online-hint">无广告播放器，解析出 m3u8 / MP4 后在内置播放器中播放。</div>
+              <div class="jv-online-list">
+                <div class="jv-online-provider">
+                  <div class="jv-online-provider-head"><span>AVDB</span><span class="jv-online-count">2 条线路</span></div>
+                  <div class="jv-online-line"><div class="jv-online-line-body"><div class="jv-online-line-name">1080P · 中文字幕</div><div class="jv-online-line-meta">avdbapi · 已就绪</div></div><button class="jv-btn">播放</button></div>
+                  <div class="jv-online-line"><div class="jv-online-line-body"><div class="jv-online-line-name">720P · 无字幕</div><div class="jv-online-line-meta">avdbapi · 已就绪</div></div><button class="jv-btn">播放</button></div>
+                </div>
+                <div class="jv-online-provider">
+                  <div class="jv-online-provider-head"><span>MissAV</span><span class="jv-online-count">1 条线路</span></div>
+                  <div class="jv-online-line"><div class="jv-online-line-body"><div class="jv-online-line-name">HLS · 1080P</div><div class="jv-online-line-meta">surrit · 已就绪</div></div><button class="jv-btn">播放</button></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="jv-panel">
+              <h3>磁力链接 · 8</h3>
+              <div class="jv-magnet-list">
+                <div class="jv-magnet-row">
+                  <div class="jv-magnet-icon">⌁</div>
+                  <div class="jv-magnet-body"><div class="jv-magnet-name">SSIS-299-4K.mp4</div><div class="jv-magnet-meta"><span>4.2 GB</span><span class="jv-mini-badge hd">4K</span></div></div>
+                  <div class="jv-magnet-actions"><button class="jv-btn">云下载</button><button class="jv-icon-btn">⧉</button></div>
+                </div>
+                <div class="jv-magnet-row">
+                  <div class="jv-magnet-icon">⌁</div>
+                  <div class="jv-magnet-body"><div class="jv-magnet-name">SSIS-299-1080P.mp4</div><div class="jv-magnet-meta"><span>2.1 GB</span><span class="jv-mini-badge cn">中字</span></div></div>
+                  <div class="jv-magnet-actions"><button class="jv-btn">云下载</button><button class="jv-icon-btn">⧉</button></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="jv-panel">
+              <h3>剧情简介</h3>
+              <div class="jv-summary">同居する義父との危険な関係を描く。抑制の効かない欲望と、崩れていく日常の境界線——静かな演出で綴る長編。</div>
+            </section>
+          </div>
+
+          <aside class="jv-detail-side">
+            <section class="jv-panel">
+              <h3>分类信息</h3>
+              <div class="jv-kv"><span>制作商</span><b>S1 NO.1 STYLE</b></div>
+              <div class="jv-kv"><span>导演</span><b>—</b></div>
+              <div class="jv-kv"><span>系列</span><b>禁欲シリーズ</b></div>
+              <div class="jv-kv"><span>年份</span><b>2026</b></div>
+            </section>
+            <section class="jv-panel">
+              <h3>相关影片</h3>
+              <div class="jv-side-list">
+                <div class="jv-side-movie"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='92'%3E%3Crect width='68' height='92' fill='%238a6a52'/%3E%3C/svg%3E"><span>ROE-559 · 家族が皆、留守になった日の出来事</span></div>
+                <div class="jv-side-movie"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='92'%3E%3Crect width='68' height='92' fill='%236c7a66'/%3E%3C/svg%3E"><span>ADN-179 · 夜のりの道義 義父との、あの夏</span></div>
+                <div class="jv-side-movie"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='92'%3E%3Crect width='68' height='92' fill='%236e5a78'/%3E%3C/svg%3E"><span>SNOS-329 · 密着 24 小时</span></div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </div>
+   </div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,185 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "referer", "operation": "set", "value": "https://javdb.com/" },
+        { "header": "origin", "operation": "set", "value": "https://javdb.com" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "||spfcas.com^",
+      "resourceTypes": ["xmlhttprequest", "image", "media", "other"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "referer", "operation": "set", "value": "https://javdb.com/" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "||jdbstatic.com^",
+      "resourceTypes": ["xmlhttprequest", "image", "media", "other"]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "referer", "operation": "set", "value": "https://javdb.com/" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "||dmm.co.jp^",
+      "resourceTypes": ["xmlhttprequest", "image", "media", "other"]
+    }
+  },
+  {
+    "id": 10,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "referer", "operation": "set", "value": "https://missav.ai/" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "||surrit.com^",
+      "resourceTypes": ["xmlhttprequest", "media", "other"]
+    }
+  },
+  {
+    "id": 11,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "referer", "operation": "set", "value": "https://memojav.org/" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "||memojav.org^",
+      "resourceTypes": ["xmlhttprequest", "media", "other"]
+    }
+  },
+  {
+    "id": 12,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "referer", "operation": "set", "value": "https://upload18.org/" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "||upload18.org^",
+      "resourceTypes": ["xmlhttprequest", "media", "other"]
+    }
+  },
+  {
+    "id": 13,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "referer", "operation": "set", "value": "https://upload18.org/" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "||upload18.cc^",
+      "resourceTypes": ["xmlhttprequest", "media", "other"]
+    }
+  },
+  {
+    "id": 14,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "referer", "operation": "set", "value": "https://jable.tv/" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "||jable.tv^",
+      "resourceTypes": ["xmlhttprequest", "media", "other"]
+    }
+  },
+  {
+    "id": 15,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "referer", "operation": "set", "value": "https://javmenu.com/" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "||javmenu.com^",
+      "resourceTypes": ["xmlhttprequest", "media", "other"]
+    }
+  },
+  {
+    "id": 16,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "referer", "operation": "set", "value": "https://javgg.net/" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "||javgg.net^",
+      "resourceTypes": ["xmlhttprequest", "media", "other"]
+    }
+  },
+  {
+    "id": 17,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "referer", "operation": "set", "value": "https://jav.guru/" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "||jav.guru^",
+      "resourceTypes": ["xmlhttprequest", "media", "other"]
+    }
+  },
+  {
+    "id": 18,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "referer", "operation": "set", "value": "https://www.av01.media/" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "||av01.media^",
+      "resourceTypes": ["xmlhttprequest", "media", "other"]
+    }
+  },
+  {
+    "id": 19,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "referer", "operation": "set", "value": "https://www.av01.media/" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "||iw01.xyz^",
+      "resourceTypes": ["xmlhttprequest", "media", "other"]
+    }
+  }
+]

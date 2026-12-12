@@ -1,0 +1,58 @@
+# ===== 凭据 / 会话（绝不能提交）=====
+# dsh-jav-plugin/.data 里有真实的 115 Cookie、JavDB token 与关注源快照。
+# 一旦推到 GitHub（哪怕私有仓库），凭据就等于泄露了。
+.data/
+.data-*/
+**/.data/
+**/.data-*/
+
+# 115 / JavDB 会话与密钥
+**/115-session.json
+**/javdb-session.json
+**/115-token-secret
+**/115-settings.json
+**/115-task-links.json
+**/115-auto-subtitle.json
+**/follow-sources.json
+**/115-upload-debug.json
+
+# ===== 大体积二进制 / 解包产物（不进仓库）=====
+# .debug 里有 836MB：CDP 调试截图、以及解包出来的 DSH 运行时（asar-full 449MB）。
+# 这些是本地调试残留，推上去既超限又无意义。
+.debug/
+**/.debug/
+
+# AvPlay 官方安装包（218MB，含 Java 运行时与几十个 jar）。
+# 它是「被复刻的对象」，不是我们的源码，只保留 docs/avplay-spec.md 作为规格即可。
+AvPlay/
+
+# 其他本地大文件
+*.jar
+*.asar
+*.exe
+*.dll
+
+# ===== 构建产物 =====
+ios/build/
+ios/Web/
+ios/*.xcodeproj/
+ios/*.xcworkspace/
+ios/DerivedData/
+*.ipa
+*.xcarchive
+*.dSYM/
+*.dSYM.zip
+build.log
+
+# ===== 依赖 =====
+node_modules/
+.npm/
+
+# ===== 系统与编辑器 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~

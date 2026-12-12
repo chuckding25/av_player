@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>现状标注</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1440px; height: 900px; overflow: hidden; background: #fff; }
+  .wrap { position: relative; width: 1440px; height: 900px; }
+  .wrap img { display: block; width: 1440px; height: 900px; }
+  .m { position: absolute; width: 24px; height: 24px; border-radius: 50%;
+       background: #E11D48; color: #fff; font: 700 12px/24px -apple-system, "Segoe UI", sans-serif;
+       text-align: center; box-shadow: 0 2px 8px rgba(225,29,72,.45), 0 0 0 2px #fff; }
+  .ring { position: absolute; border: 1.5px solid #E11D48; border-radius: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img src="detail-before.png" alt="current">
+  <div class="ring" style="left:262px; top:12px; width:300px; height:44px;"></div>
+  <div class="m" style="left:262px; top:0;">1</div>
+
+  <div class="ring" style="left:404px; top:14px; width:120px; height:38px;"></div>
+  <div class="m" style="left:404px; top:2px;">2</div>
+
+  <div class="ring" style="left:262px; top:139px; width:1146px; height:234px;"></div>
+  <div class="m" style="left:1384px; top:139px;">3</div>
+
+  <div class="ring" style="left:306px; top:270px; width:166px; height:96px;"></div>
+  <div class="m" style="left:306px; top:248px;">4</div>
+
+  <div class="ring" style="left:270px; top:398px; width:90px; height:24px;"></div>
+  <div class="m" style="left:270px; top:376px;">5</div>
+
+  <div class="ring" style="left:286px; top:436px; width:182px; height:274px;"></div>
+  <div class="m" style="left:286px; top:414px;">6</div>
+
+  <div class="ring" style="left:1064px; top:100px; width:262px; height:30px;"></div>
+  <div class="m" style="left:1064px; top:78px;">7</div>
+</div>
+</body>
+</html>

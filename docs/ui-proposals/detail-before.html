@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>现状 · 细节还原</title>
+<link rel="stylesheet" href="_dsh-theme.css">
+<link rel="stylesheet" href="_current-plugin.css">
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { background: #E9E7E3; display: flex; align-items: center; justify-content: center;
+         font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; }
+  .app { width: 1440px; height: 900px; display: flex; overflow: hidden; border-radius: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.35); background: var(--dsw-alias-bg-base); }
+  .host { width: 240px; flex: 0 0 240px; background: var(--dsw-specific-sidebar-fill); border-right: 1px solid var(--dsw-alias-border-l1); padding: 16px 10px; }
+  .host .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; padding: 4px 10px 18px; color: var(--dsw-alias-label-primary); }
+  .host .badge { font-size: 9px; letter-spacing: .08em; background: var(--dsw-alias-label-primary); color: var(--dsw-alias-bg-base); padding: 2px 5px; border-radius: 3px; }
+  .host .new { display: flex; align-items: center; justify-content: center; height: 36px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 9px; font-size: 13px; color: var(--dsw-alias-label-primary); margin-bottom: 16px; }
+  .host nav { display: flex; flex-direction: column; gap: 1px; }
+  .host nav a { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 8px; font-size: 13px; color: var(--dsw-alias-label-secondary); text-decoration: none; }
+  .host nav a.on { background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-primary); font-weight: 600; }
+  .host .dot { width: 14px; text-align: center; opacity: .8; font-size: 12px; }
+  .host .sec { margin: 18px 0 6px; padding: 0 10px; font-size: 11px; color: var(--dsw-alias-label-secondary); }
+  .host .ws { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; font-size: 12.5px; color: var(--dsw-alias-label-secondary); border-radius: 7px; }
+  .host .ws.on { background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-primary); }
+  .host .ws i { width: 7px; height: 7px; border-radius: 50%; background: var(--dsw-alias-border-l4); }
+  .panel { flex: 1; min-width: 0; height: 100%; }
+  .ph { position: absolute; inset: 0; }
+  .jv-hero-cover, .jv-rank-thumb, .jv-cover { position: relative; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="host">
+    <div class="logo"><b>deepseek</b><span class="badge">HARNESS</span></div>
+    <div class="new">＋ 新会话</div>
+    <nav>
+      <a href="#"><span class="dot">◇</span>插件</a>
+      <a href="#"><span class="dot">▦</span>插件市场</a>
+      <a href="#"><span class="dot">◔</span>自动化任务</a>
+      <a class="on" href="#"><span class="dot">J</span>JAV</a>
+      <a href="#"><span class="dot">▤</span>交易看板</a>
+      <a href="#"><span class="dot">⠿</span>更多</a>
+    </nav>
+    <div class="sec">工作区</div>
+    <div class="ws"><i></i>AvPlay-2.2.0</div>
+    <div class="ws on"><i style="background:#C2410C"></i>115 网盘播放失败排查</div>
+    <div class="ws"><i></i>复刻项目为 DSH 侧边栏插件</div>
+  </aside>
+
+  <main class="panel">
+    <div class="jv-root">
+      <header class="jv-header">
+        <div class="jv-brand">
+          <div class="jv-logo">
+            <svg viewBox="0 0 64 64" width="29" height="29" aria-hidden="true">
+              <path d="M9 52 24 12h7L16 52z" fill="#e23b2e"></path>
+              <path d="M20 52 35 12h7L27 52z" fill="#c81e1e" opacity=".92"></path>
+              <path d="M31 12h8l10 27 10-27h7L49 52h-8z" fill="#f5a623"></path>
+            </svg>
+          </div>
+          <div class="jv-brand-text">
+            <div class="jv-brand-title">JAV</div>
+            <div class="jv-brand-sub">AvPlay 复刻版</div>
+          </div>
+        </div>
+
+        <nav class="jv-nav">
+          <button class="jv-nav-item active">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.8 9-7.4 9 7.4"></path><path d="M5.5 9.4V20h13V9.4"></path><path d="M9.5 20v-6h5v6"></path></svg>
+            <span>首页</span>
+          </button>
+          <button class="jv-nav-item">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11"></path><path d="M10 20V5"></path><path d="M16 20v-9"></path><path d="M22 20V8"></path></svg>
+            <span>排行榜</span>
+          </button>
+          <button class="jv-nav-item">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.4 8.4H6.7L3 22v-5.7A8.4 8.4 0 1 1 21 11.5z"></path><path d="M8 10h8M8 14h5"></path></svg>
+            <span>热评</span>
+          </button>
+          <button class="jv-nav-item">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>
+            <span>搜索</span>
+          </button>
+          <button class="jv-nav-item">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"></path></svg>
+            <span>收藏</span>
+          </button>
+          <button class="jv-nav-item">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3 2"></path></svg>
+            <span>足迹</span>
+          </button>
+          <button class="jv-nav-item">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.9l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.9.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.9l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.9-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.26.6.83 1 1.56 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"></path></svg>
+            <span>设置</span>
+          </button>
+          <button class="jv-nav-item">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 18.5a4 4 0 0 1-.4-8 5.8 5.8 0 0 1 11.1 1.7 3.4 3.4 0 0 1-.8 6.3H7.5z"></path><path d="M12 12v6M9.5 15.5 12 18l2.5-2.5"></path></svg>
+            <span>115</span>
+          </button>
+        </nav>
+
+        <div class="jv-header-actions">
+          <form class="jv-topsearch">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>
+            <input placeholder="搜索番号、影片、演员…">
+          </form>
+          <div class="jv-status"><span class="jv-status-dot"></span><span>JavDB</span></div>
+          <div class="jv-adult">18+</div>
+        </div>
+      </header>
+
+      <div class="jv-content">
+        <div class="jv-page">
+          <div class="jv-page-head">
+            <div>
+              <h1 class="jv-page-title">首页</h1>
+              <div class="jv-page-sub">AvPlay 复刻版 · 最新上架</div>
+            </div>
+            <div class="jv-chips">
+              <button class="jv-chip active">全部</button>
+              <button class="jv-chip">有码</button>
+              <button class="jv-chip">无码</button>
+              <button class="jv-chip">欧美</button>
+              <button class="jv-chip">FC2</button>
+              <button class="jv-chip">动漫</button>
+            </div>
+          </div>
+
+          <div class="jv-hero">
+            <div class="jv-hero-bg" style="background-image: radial-gradient(60% 60% at 70% 30%, #8A6A50, #2A211C)"></div>
+            <div class="jv-hero-mask"></div>
+            <div class="jv-hero-inner">
+              <div class="jv-hero-cover"><div class="ph" style="background: radial-gradient(80% 80% at 40% 30%, #8A6A50, #2A211C)"></div></div>
+              <div class="jv-hero-info">
+                <div class="jv-hero-eyebrow">最新上架 · SSIS-299</div>
+                <h2 class="jv-hero-title">禁欲後の媚薬漬け、理性が溶ける夜</h2>
+                <div class="jv-hero-meta"><span>2026-10-28</span><span>120 分钟</span><span>8 个磁力</span></div>
+                <div class="jv-hero-actions">
+                  <button class="jv-btn primary">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5.2v13.6L19 12z"></path></svg>播放预告
+                  </button>
+                  <button class="jv-btn ghost">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"></path></svg>收藏
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="jv-section"><h2>最新上架</h2><div><button class="jv-more">重试</button></div></div>
+
+          <div class="jv-grid" id="grid"></div>
+
+          <div class="jv-section"><h2>热门排行</h2><div><button class="jv-more">排行榜 →</button></div></div>
+          <div class="jv-rail-list" id="rank"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  const codes = ['SSIS-299','ROE-559','ADN-179','SNOS-329','ALDN-618','DLDSS-531','SSIS-412','MIDE-880','JUQ-214','PRED-506'];
+  const titles = ['禁欲後の媚薬漬け、理性が溶ける夜','家族が皆、留守になった日の出来事','夜のりの道義 義父との、あの夏','【AV女優ガチ在宅】密着 24 小时','僕が会社を辞めない…理由','DAHLIA 電撃移籍 第 3 弹','完全引退 特別編 最後の一日','密着ドキュメント 素顔の 72 時間','寝取られ妻の告白 第 2 話','美人受付嬢の秘密'];
+  const hues = [24, 150, 260, 340, 200, 45, 280, 15, 100, 320];
+  const grid = document.getElementById('grid');
+  codes.forEach((code, i) => {
+    const card = document.createElement('article');
+    card.className = 'jv-card';
+    const hue = hues[i % hues.length];
+    card.innerHTML = `
+      <div class="jv-cover">
+        <div class="ph" style="background: radial-gradient(90% 70% at 35% 22%, hsl(${hue} 28% 42%), hsl(${hue} 22% 14%) 72%)"></div>
+        <div class="jv-cover-shade"></div>
+        <span class="jv-badge code">${code}</span>
+        ${i % 3 === 0 ? '<span class="jv-badge cn">中字</span>' : ''}
+        ${i === 0 ? '<span class="jv-badge hot">TOP 1</span>' : ''}
+        <button class="jv-fav-btn${i === 2 ? ' active' : ''}" type="button" title="收藏">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="${i === 2 ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"></path></svg>
+        </button>
+      </div>
+      <div class="jv-card-body">
+        <div class="jv-card-title">${titles[i]}</div>
+        <div class="jv-card-meta"><span>2026-09-${(22 + i) % 28 + 1}</span><span>${100 + i * 7} min</span><span class="jv-push">⌁ ${6 + i}</span></div>
+      </div>`;
+    grid.appendChild(card);
+  });
+
+  const rank = document.getElementById('rank');
+  for (let i = 0; i < 6; i++) {
+    const row = document.createElement('div');
+    row.className = 'jv-rank-row';
+    const hue = hues[i % hues.length];
+    row.innerHTML = `
+      <span class="jv-rank-no ${i < 3 ? 'top' + (i + 1) : ''}">${i + 1}</span>
+      <div class="jv-rank-thumb"><div class="ph" style="background: radial-gradient(90% 70% at 40% 30%, hsl(${hue} 26% 40%), hsl(${hue} 20% 13%) 72%)"></div></div>
+      <div class="jv-rank-body">
+        <div class="jv-rank-title">${titles[i]}</div>
+        <div class="jv-rank-meta"><span>${codes[i]}</span><span>${6 + i} 个磁力</span><span>2026-10-0${i + 1}</span></div>
+      </div>`;
+    rank.appendChild(row);
+  }
+</script>
+</body>
+</html>

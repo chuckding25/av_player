@@ -1,0 +1,24 @@
+{
+  "success": {
+    "success": 1,
+    "action": null,
+    "message": null,
+    "data": {
+      "movies": [
+        "..."
+      ]
+    }
+  },
+  "parameter_error": {
+    "success": 0,
+    "action": "ParameterInvalid",
+    "message": "參數不能爲空: type",
+    "data": null
+  },
+  "not_found_http404": {
+    "success": 0,
+    "action": "ResourceNotFound",
+    "message": "資源未找到",
+    "data": null
+  }
+}

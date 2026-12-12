@@ -1,0 +1,54 @@
+name: JAVLibrary
+options:
+  bundleIdPrefix: com.javlibrary
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    # 未签名构建：GitHub Actions 的 macos runner 没有我们的证书，
+    # 产物是未签名 IPA，交给 TrollStore 或 AltStore 用自签证书重签。
+    CODE_SIGN_IDENTITY: ""
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGNING_ALLOWED: "NO"
+    SWIFT_VERSION: "5.9"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+
+targets:
+  JAVLibrary:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: Sources
+        excludes:
+          # Info.plist 由下面的 INFOPLIST_FILE 指定，不能再作为资源复制一遍，
+          # 否则会打进 bundle 根目录，触发 "Multiple commands produce Info.plist"。
+          - "Info.plist"
+      - path: Resources
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.javlibrary.app
+        INFOPLIST_FILE: Sources/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # 我们用自己写的 Info.plist，不让 Xcode 再生成一份
+        GENERATE_INFOPLIST_FILE: "NO"
+        # 未签名构建不需要 entitlements；显式置空避免 XcodeGen 自动生成
+        CODE_SIGN_ENTITLEMENTS: ""
+
+# scheme 必须在顶层显式声明。
+# XcodeGen 的 target 级 scheme 也能生成，但顶层写法更直观，
+# 且能明确控制 build/run/archive 三个动作 —— CI 里 xcodebuild -scheme 依赖它。
+schemes:
+  JAVLibrary:
+    build:
+      targets:
+        JAVLibrary: all
+    run:
+      config: Release
+    archive:
+      config: Release

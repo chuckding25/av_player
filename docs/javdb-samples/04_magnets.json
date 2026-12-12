@@ -1,0 +1,29 @@
+{
+  "success": 1,
+  "action": null,
+  "message": null,
+  "data": {
+    "magnets": [
+      {
+        "name": "ssis-299.torrent",
+        "hash": "16d085eaa84499eccf9c221f7ab4b398d5d05ba7",
+        "size": 7872,
+        "cnsub": false,
+        "hd": true,
+        "files_count": 1,
+        "created_at": "2022-01-07",
+        "pikpak_url": "https://keepshare.org/aa36p03v/magnet%3A%3Fxt%3Durn%3Abtih%3A16d085eaa84499eccf9c221f7ab4b398d5d05ba7"
+      },
+      {
+        "name": "SSIS-299",
+        "hash": "20299f907548bad5d94557680b970ceeb8c46b81",
+        "size": 6686,
+        "cnsub": false,
+        "hd": true,
+        "files_count": 0,
+        "created_at": "2022-01-07",
+        "pikpak_url": "https://keepshare.org/aa36p03v/magnet%3A%3Fxt%3Durn%3Abtih%3A20299f907548bad5d94557680b970ceeb8c46b81"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "success": 1,
+  "action": null,
+  "message": null,
+  "data": {
+    "lists": [
+      {
+        "id": "qbZBP",
+        "name": "微胖，操着舒服",
+        "description": "",
+        "movies_count": 417,
+        "views_count": 87880,
+        "collections_count": 3923,
+        "is_default": false,
+        "share_info": "微胖，操着舒服\nhttps://javdb580.com/lists/qbZBP",
+        "created_at": "2021-04-04T08:52:11.000Z"
+      },
+      {
+        "id": "89353",
+        "name": "21-23年新人精选合集",
+        "description": null,
+        "movies_count": 497,
+        "views_count": 83367,
+        "collections_count": 3490,
+        "is_default": false,
+        "share_info": "21-23年新人精选合集\nhttps://javdb580.com/lists/89353",
+        "created_at": "2021-03-21T12:01:11.000Z"
+      }
+    ],
+    "current_page": 1
+  }
+}
