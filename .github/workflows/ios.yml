@@ -30,7 +30,13 @@ on:
 jobs:
   build:
     name: Build unsigned IPA
-    runs-on: macos-14
+    # 注意：不要用 macos-14。
+    # GitHub 已于 2026-11-02 退役 macos-14 / macos-14-large / macos-14-xlarge 三个标签，
+    # 请求它们的任务会被**立即终止**，表现为 runner=none、steps=0、0ms 计费、
+    # 日志为空 —— 很容易误判成配额或权限问题。
+    # 官方推荐的替代：macos-15（pinned）或 macos-latest（浮动，当前指向 macOS 26）。
+    # 这里用 macos-15：Xcode 16.x，对 iOS 16 最低部署目标完全够用，且比 latest 稳定。
+    runs-on: macos-15
     timeout-minutes: 30
 
     steps:
